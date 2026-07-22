@@ -1,0 +1,326 @@
+<!-- Portfolio / Gallery Section — Interactive Category Filters + Lightbox Modal + Featured Spotlight Card -->
+<section id="gallery" class="py-24 lg:py-32 bg-forest relative overflow-hidden">
+
+  <!-- Subtle background grid pattern -->
+  <div class="absolute inset-0 opacity-5 pointer-events-none"
+       style="background-image: repeating-linear-gradient(45deg, #A8C69F 0, #A8C69F 1px, transparent 0, transparent 50%); background-size: 16px 16px;" aria-hidden="true"></div>
+
+  <!-- Decorative ambient glows -->
+  <div class="absolute top-1/4 -left-40 w-96 h-96 rounded-full bg-moss/20 pointer-events-none blur-3xl" aria-hidden="true"></div>
+  <div class="absolute bottom-1/4 -right-40 w-96 h-96 rounded-full bg-gold/10 pointer-events-none blur-3xl" aria-hidden="true"></div>
+
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 relative z-10">
+
+    <!-- Section Header -->
+    <div class="text-center mb-12" data-aos="fade-up" data-aos-duration="800">
+      <span class="inline-block font-body text-sage font-600 text-sm uppercase tracking-[0.2em] mb-3">
+        Our Island Portfolio
+      </span>
+      <h2 class="font-heading font-800 text-cream text-4xl lg:text-5xl leading-tight mb-5">
+        Gardens We've Brought to Life
+      </h2>
+      <p class="font-body text-cream/70 text-lg max-w-2xl mx-auto leading-relaxed">
+        From luxury urban sanctuaries in Colombo to tea-estate gardens in Kandy and coastal retreats in Galle — explore our award-winning Sri Lankan transformations.
+      </p>
+    </div>
+
+    <!-- Featured Transformation Spotlight Banner -->
+    <div class="mb-16 bg-white/5 backdrop-blur-md border border-white/15 rounded-3xl p-6 lg:p-8 shadow-card-hover"
+         data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- Spotlight Image -->
+        <div class="lg:col-span-7 relative rounded-2xl overflow-hidden shadow-2xl group cursor-pointer" onclick="openPortfolioModal(0)">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1000&q=85&auto=format&fit=crop"
+               alt="Featured Colombo Villa Project"
+               class="w-full h-80 lg:h-96 object-cover group-hover:scale-105 transition-transform duration-700"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-forest/90 via-transparent to-transparent"></div>
+          <span class="absolute top-4 left-4 bg-gold text-forest font-heading font-700 text-xs px-3.5 py-1.5 rounded-full shadow-lg">
+            ⭐ FEATURED PROJECT OF THE MONTH
+          </span>
+          <div class="absolute bottom-4 left-4 right-4 flex justify-between items-end">
+            <div>
+              <span class="text-sage text-xs font-heading font-600 block">Western Province</span>
+              <h3 class="font-heading font-700 text-cream text-xl">The Cinnamon Gardens Tropical Modernist Estate</h3>
+            </div>
+            <button class="bg-white/20 hover:bg-moss text-cream text-xs font-heading px-3.5 py-2 rounded-xl backdrop-blur-md border border-white/30 transition-all flex items-center gap-1.5 flex-shrink-0">
+              🔍 Specs & Photos
+            </button>
+          </div>
+        </div>
+
+        <!-- Spotlight Specs -->
+        <div class="lg:col-span-5 flex flex-col justify-center">
+          <div class="inline-flex items-center gap-2 text-gold font-heading text-xs uppercase tracking-wider mb-2">
+            <span class="w-2 h-2 rounded-full bg-gold animate-ping"></span>
+            Colombo 07 • Residential
+          </div>
+          <h3 class="font-heading font-800 text-cream text-2xl mb-4">
+            14,000 sq.ft Tropical Paradise Transformation
+          </h3>
+          <p class="font-body text-cream/70 text-sm leading-relaxed mb-6">
+            A complete overhaul fusing Bawa-inspired open courtyards, a natural granite water cascade, mature Royal Palms, and custom nocturnal garden accent lighting.
+          </p>
+
+          <div class="grid grid-cols-2 gap-4 mb-6">
+            <div class="bg-forest/60 border border-white/10 p-3 rounded-xl">
+              <span class="text-cream/50 text-xs font-body block">Project Duration</span>
+              <span class="text-cream font-heading font-600 text-sm">6 Weeks Complete</span>
+            </div>
+            <div class="bg-forest/60 border border-white/10 p-3 rounded-xl">
+              <span class="text-cream/50 text-xs font-body block">Flora Species</span>
+              <span class="text-gold font-heading font-600 text-sm">38 Native Varieties</span>
+            </div>
+            <div class="bg-forest/60 border border-white/10 p-3 rounded-xl">
+              <span class="text-cream/50 text-xs font-body block">Irrigation</span>
+              <span class="text-sage font-heading font-600 text-sm">Automated Drip System</span>
+            </div>
+            <div class="bg-forest/60 border border-white/10 p-3 rounded-xl">
+              <span class="text-cream/50 text-xs font-body block">Client Rating</span>
+              <span class="text-gold font-heading font-600 text-sm">5.0 ★★★★★</span>
+            </div>
+          </div>
+
+          <button onclick="openPortfolioModal(0)"
+                  class="inline-flex items-center justify-center gap-2 bg-moss hover:bg-sage text-cream hover:text-forest font-heading font-600 text-sm px-6 py-3 rounded-xl transition-all duration-300 shadow-lg">
+            Explore Full Project Case Study
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Category Filter Tabs -->
+    <div class="flex flex-wrap justify-center items-center gap-2.5 mb-12" data-aos="fade-up" data-aos-duration="700">
+      <button class="portfolio-filter-btn px-5 py-2.5 rounded-2xl font-heading text-xs font-600 transition-all duration-300 bg-moss text-cream shadow-md border border-sage/40 scale-105" data-filter="all">
+        All Projects (8)
+      </button>
+      <button class="portfolio-filter-btn px-5 py-2.5 rounded-2xl font-heading text-xs font-600 transition-all duration-300 bg-white/10 text-cream/80 hover:text-cream hover:bg-white/20 border border-white/10" data-filter="villas">
+        🏡 Tropical Villas
+      </button>
+      <button class="portfolio-filter-btn px-5 py-2.5 rounded-2xl font-heading text-xs font-600 transition-all duration-300 bg-white/10 text-cream/80 hover:text-cream hover:bg-white/20 border border-white/10" data-filter="hardscaping">
+        🪨 Hardscaping & Stone
+      </button>
+      <button class="portfolio-filter-btn px-5 py-2.5 rounded-2xl font-heading text-xs font-600 transition-all duration-300 bg-white/10 text-cream/80 hover:text-cream hover:bg-white/20 border border-white/10" data-filter="hillcountry">
+        ☁️ Hill Country
+      </button>
+      <button class="portfolio-filter-btn px-5 py-2.5 rounded-2xl font-heading text-xs font-600 transition-all duration-300 bg-white/10 text-cream/80 hover:text-cream hover:bg-white/20 border border-white/10" data-filter="water">
+        🌊 Water Features & Ponds
+      </button>
+      <button class="portfolio-filter-btn px-5 py-2.5 rounded-2xl font-heading text-xs font-600 transition-all duration-300 bg-white/10 text-cream/80 hover:text-cream hover:bg-white/20 border border-white/10" data-filter="resorts">
+        🏨 Resorts & Commercial
+      </button>
+    </div>
+
+    <!-- Masonry Gallery Grid -->
+    <div id="portfolio-grid" class="masonry-grid min-h-[500px]" data-aos="fade-up" data-aos-duration="900" data-aos-delay="100">
+
+      <!-- Item 0: Tropical Villa (Colombo 7) -->
+      <div class="masonry-item gallery-item relative rounded-2xl overflow-hidden cursor-pointer shadow-lg group border border-white/10"
+           data-category="villas" onclick="openPortfolioModal(0)">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&q=85&auto=format&fit=crop"
+             alt="Tropical garden design in Colombo 7"
+             class="w-full object-cover" style="aspect-ratio: 3/4;" loading="lazy"/>
+        <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-forest/95 via-forest/50 to-transparent flex flex-col justify-end p-6">
+          <span class="inline-block bg-moss text-cream text-[11px] font-heading font-600 px-3 py-1 rounded-full mb-2 w-fit">Tropical Villa</span>
+          <h4 class="font-heading font-700 text-cream text-lg leading-snug">Tropical Modernist Villa Garden</h4>
+          <p class="font-body text-cream/70 text-xs mt-1">Colombo 07 • 14,000 sq.ft</p>
+          <div class="mt-3 flex items-center gap-1.5 text-gold text-xs font-heading font-600">
+            <span>View Case Study Specs</span>
+            <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Item 1: Hardscaping (Kandy) -->
+      <div class="masonry-item gallery-item relative rounded-2xl overflow-hidden cursor-pointer shadow-lg group border border-white/10"
+           data-category="hardscaping" onclick="openPortfolioModal(1)">
+        <img src="https://images.unsplash.com/photo-1585320806297-9794b3e4aaae?w=700&q=85&auto=format&fit=crop"
+             alt="Zen garden pathway in Kandy estate"
+             class="w-full object-cover" style="aspect-ratio: 4/3;" loading="lazy"/>
+        <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-forest/95 via-forest/50 to-transparent flex flex-col justify-end p-6">
+          <span class="inline-block bg-gold text-forest text-[11px] font-heading font-600 px-3 py-1 rounded-full mb-2 w-fit">Hardscaping</span>
+          <h4 class="font-heading font-700 text-cream text-lg leading-snug">Kaduwela Granite Heritage Pathway</h4>
+          <p class="font-body text-cream/70 text-xs mt-1">Kandy Estate • Central Province</p>
+          <div class="mt-3 flex items-center gap-1.5 text-gold text-xs font-heading font-600">
+            <span>View Case Study Specs</span>
+            <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Item 2: Tropical Planting (Negombo) -->
+      <div class="masonry-item gallery-item relative rounded-2xl overflow-hidden cursor-pointer shadow-lg group border border-white/10"
+           data-category="villas" onclick="openPortfolioModal(2)">
+        <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=700&q=85&auto=format&fit=crop"
+             alt="Heliconia and Palm Planting Scheme"
+             class="w-full object-cover" style="aspect-ratio: 1/1;" loading="lazy"/>
+        <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-forest/95 via-forest/50 to-transparent flex flex-col justify-end p-6">
+          <span class="inline-block bg-sage text-forest text-[11px] font-heading font-600 px-3 py-1 rounded-full mb-2 w-fit">Tropical Planting</span>
+          <h4 class="font-heading font-700 text-cream text-lg leading-snug">Exotic Heliconia & Palm Canopy</h4>
+          <p class="font-body text-cream/70 text-xs mt-1">Negombo Beach Villa</p>
+          <div class="mt-3 flex items-center gap-1.5 text-gold text-xs font-heading font-600">
+            <span>View Case Study Specs</span>
+            <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Item 3: Hill Country (Nuwara Eliya) -->
+      <div class="masonry-item gallery-item relative rounded-2xl overflow-hidden cursor-pointer shadow-lg group border border-white/10"
+           data-category="hillcountry" onclick="openPortfolioModal(3)">
+        <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=700&q=85&auto=format&fit=crop"
+             alt="Nuwara Eliya hill country garden"
+             class="w-full object-cover" style="aspect-ratio: 2/3;" loading="lazy"/>
+        <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-forest/95 via-forest/50 to-transparent flex flex-col justify-end p-6">
+          <span class="inline-block bg-terracotta text-cream text-[11px] font-heading font-600 px-3 py-1 rounded-full mb-2 w-fit">Hill Country</span>
+          <h4 class="font-heading font-700 text-cream text-lg leading-snug">Cloud Country Rose & Terrace Garden</h4>
+          <p class="font-body text-cream/70 text-xs mt-1">Nuwara Eliya Bungalow • 1,800m</p>
+          <div class="mt-3 flex items-center gap-1.5 text-gold text-xs font-heading font-600">
+            <span>View Case Study Specs</span>
+            <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Item 4: Water Features (Battaramulla) -->
+      <div class="masonry-item gallery-item relative rounded-2xl overflow-hidden cursor-pointer shadow-lg group border border-white/10"
+           data-category="water" onclick="openPortfolioModal(4)">
+        <img src="https://images.unsplash.com/photo-1521334884684-d80222895322?w=700&q=85&auto=format&fit=crop"
+             alt="Koi Pond Water Feature"
+             class="w-full object-cover" style="aspect-ratio: 4/3;" loading="lazy"/>
+        <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-forest/95 via-forest/50 to-transparent flex flex-col justify-end p-6">
+          <span class="inline-block bg-moss text-cream text-[11px] font-heading font-600 px-3 py-1 rounded-full mb-2 w-fit">Water Feature</span>
+          <h4 class="font-heading font-700 text-cream text-lg leading-snug">Architectural Koi Pond & Cascade</h4>
+          <p class="font-body text-cream/70 text-xs mt-1">Battaramulla Residence</p>
+          <div class="mt-3 flex items-center gap-1.5 text-gold text-xs font-heading font-600">
+            <span>View Case Study Specs</span>
+            <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Item 5: Commercial Resorts (Bentota) -->
+      <div class="masonry-item gallery-item relative rounded-2xl overflow-hidden cursor-pointer shadow-lg group border border-white/10"
+           data-category="resorts" onclick="openPortfolioModal(5)">
+        <img src="https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?w=700&q=85&auto=format&fit=crop"
+             alt="Boutique Resort Landscaping"
+             class="w-full object-cover" style="aspect-ratio: 3/4;" loading="lazy"/>
+        <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-forest/95 via-forest/50 to-transparent flex flex-col justify-end p-6">
+          <span class="inline-block bg-gold text-forest text-[11px] font-heading font-600 px-3 py-1 rounded-full mb-2 w-fit">Boutique Resort</span>
+          <h4 class="font-heading font-700 text-cream text-lg leading-snug">Bentota Beachfront Resort Grounds</h4>
+          <p class="font-body text-cream/70 text-xs mt-1">Southern Coastal Belt</p>
+          <div class="mt-3 flex items-center gap-1.5 text-gold text-xs font-heading font-600">
+            <span>View Case Study Specs</span>
+            <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Item 6: Zen Courtyard (Cinnamon Gardens) -->
+      <div class="masonry-item gallery-item relative rounded-2xl overflow-hidden cursor-pointer shadow-lg group border border-white/10"
+           data-category="villas" onclick="openPortfolioModal(6)">
+        <img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?w=700&q=85&auto=format&fit=crop"
+             alt="Zen Garden Courtyard"
+             class="w-full object-cover" style="aspect-ratio: 1/1;" loading="lazy"/>
+        <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-forest/95 via-forest/50 to-transparent flex flex-col justify-end p-6">
+          <span class="inline-block bg-sage text-forest text-[11px] font-heading font-600 px-3 py-1 rounded-full mb-2 w-fit">Zen Courtyard</span>
+          <h4 class="font-heading font-700 text-cream text-lg leading-snug">Minimalist Zen Courtyard Sanctuary</h4>
+          <p class="font-body text-cream/70 text-xs mt-1">Colombo 07 Estate</p>
+          <div class="mt-3 flex items-center gap-1.5 text-gold text-xs font-heading font-600">
+            <span>View Case Study Specs</span>
+            <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Item 7: Coastal Galle Courtyard -->
+      <div class="masonry-item gallery-item relative rounded-2xl overflow-hidden cursor-pointer shadow-lg group border border-white/10"
+           data-category="resorts" onclick="openPortfolioModal(7)">
+        <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=700&q=85&auto=format&fit=crop"
+             alt="Outdoor Living Alfresco Space"
+             class="w-full object-cover" style="aspect-ratio: 4/3;" loading="lazy"/>
+        <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-forest/95 via-forest/50 to-transparent flex flex-col justify-end p-6">
+          <span class="inline-block bg-terracotta text-cream text-[11px] font-heading font-600 px-3 py-1 rounded-full mb-2 w-fit">Outdoor Living</span>
+          <h4 class="font-heading font-700 text-cream text-lg leading-snug">Galle Fort Colonial Courtyard</h4>
+          <p class="font-body text-cream/70 text-xs mt-1">Galle Fort Historic Zone</p>
+          <div class="mt-3 flex items-center gap-1.5 text-gold text-xs font-heading font-600">
+            <span>View Case Study Specs</span>
+            <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /masonry-grid -->
+
+    <!-- Gallery Bottom CTA -->
+    <div class="text-center mt-16" data-aos="fade-up" data-aos-duration="700">
+      <a href="#cta"
+         class="inline-flex items-center gap-3 bg-gold hover:bg-yellow-500 text-forest
+                font-heading font-700 text-base px-8 py-4 rounded-2xl shadow-xl hover:shadow-2xl
+                hover:-translate-y-1 transition-all duration-300">
+        Discuss Your Project Vision
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+        </svg>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     LIGHTBOX MODAL FOR PORTFOLIO CASE STUDIES
+══════════════════════════════════════════════════════════════════════ -->
+<div id="portfolio-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-xl opacity-0 pointer-events-none transition-all duration-400 p-4 lg:p-10">
+  <div class="bg-forest border border-white/20 rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto relative shadow-2xl p-6 lg:p-10 text-cream">
+    
+    <!-- Close Button -->
+    <button onclick="closePortfolioModal()" aria-label="Close modal"
+            class="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-cream flex items-center justify-center transition-colors">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+
+    <!-- Modal Content Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <!-- Modal Image -->
+      <div class="lg:col-span-6 rounded-2xl overflow-hidden shadow-xl border border-white/10">
+        <img id="modal-img" src="" alt="Project view" class="w-full h-80 lg:h-[400px] object-cover"/>
+      </div>
+
+      <!-- Modal Specs & Narrative -->
+      <div class="lg:col-span-6 flex flex-col justify-center">
+        <span id="modal-category" class="bg-gold text-forest font-heading font-700 text-xs px-3 py-1 rounded-full w-fit mb-3 uppercase tracking-wider"></span>
+        <h3 id="modal-title" class="font-heading font-800 text-cream text-2xl lg:text-3xl mb-2 leading-tight"></h3>
+        <p id="modal-location" class="font-body text-sage text-sm font-500 mb-6"></p>
+
+        <p id="modal-description" class="font-body text-cream/80 text-sm leading-relaxed mb-6"></p>
+
+        <!-- Technical Specs -->
+        <div class="grid grid-cols-2 gap-3 mb-6 bg-white/5 border border-white/10 p-4 rounded-2xl">
+          <div>
+            <span class="text-cream/50 text-xs font-body block">Garden Scope</span>
+            <span id="modal-scope" class="text-cream font-heading font-600 text-xs"></span>
+          </div>
+          <div>
+            <span class="text-cream/50 text-xs font-body block">Key Flora</span>
+            <span id="modal-flora" class="text-gold font-heading font-600 text-xs"></span>
+          </div>
+          <div>
+            <span class="text-cream/50 text-xs font-body block">Completion Time</span>
+            <span id="modal-time" class="text-cream font-heading font-600 text-xs"></span>
+          </div>
+          <div>
+            <span class="text-cream/50 text-xs font-body block">Monsoon System</span>
+            <span id="modal-system" class="text-sage font-heading font-600 text-xs"></span>
+          </div>
+        </div>
+
+        <a href="#cta" onclick="closePortfolioModal()"
+           class="inline-flex items-center justify-center gap-2 bg-moss hover:bg-sage text-cream hover:text-forest font-heading font-600 text-sm px-6 py-3 rounded-xl transition-all duration-300">
+          Request Similar Garden Design
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,78 @@
+<header id="main-navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500"
+        style="background: rgba(31, 61, 43, 0.15); backdrop-filter: blur(8px);">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 py-4 flex items-center justify-between">
+
+    <!-- Logo -->
+    <a href="#" class="flex items-center gap-3 group" aria-label="GreenScape LK Home">
+      <!-- Leaf icon SVG -->
+      <div class="w-10 h-10 bg-moss rounded-xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
+        <svg viewBox="0 0 32 32" fill="none" class="w-6 h-6" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16 4C10 4 4 10 4 18c0 5.5 4 9 9 9 1.5 0 2.5-.5 3-1 0 0-1-8 4-14 0 0 3 3 3 8 0 3-1.5 5.5-4 7 1.5.3 2.5.5 3.5.5 4.5 0 7.5-3.5 7.5-8C30 11 24 4 16 4z" fill="#F5F1E4"/>
+          <path d="M16 10 C16 10 13 16 13 22" stroke="#A8C69F" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="flex flex-col leading-tight">
+        <span class="font-heading font-800 text-xl text-cream tracking-wide">GreenScape</span>
+        <span class="font-heading font-300 text-xs text-sage tracking-widest uppercase">LK Premium Landscaping</span>
+      </div>
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav class="hidden lg:flex items-center gap-8" aria-label="Main navigation">
+      <a href="#hero"          class="nav-link font-body text-sm font-medium text-cream/85 hover:text-sage transition-colors duration-200 relative group">
+        Home
+        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-sage group-hover:w-full transition-all duration-300 rounded-full"></span>
+      </a>
+      <a href="#services"      class="nav-link font-body text-sm font-medium text-cream/85 hover:text-sage transition-colors duration-200 relative group">
+        Services
+        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-sage group-hover:w-full transition-all duration-300 rounded-full"></span>
+      </a>
+      <a href="#why-choose-us" class="nav-link font-body text-sm font-medium text-cream/85 hover:text-sage transition-colors duration-200 relative group">
+        About
+        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-sage group-hover:w-full transition-all duration-300 rounded-full"></span>
+      </a>
+      <a href="#gallery"       class="nav-link font-body text-sm font-medium text-cream/85 hover:text-sage transition-colors duration-200 relative group">
+        Gallery
+        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-sage group-hover:w-full transition-all duration-300 rounded-full"></span>
+      </a>
+      <a href="#coverage-area" class="nav-link font-body text-sm font-medium text-cream/85 hover:text-sage transition-colors duration-200 relative group">
+        Coverage
+        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-sage group-hover:w-full transition-all duration-300 rounded-full"></span>
+      </a>
+      <a href="#footer"        class="nav-link font-body text-sm font-medium text-cream/85 hover:text-sage transition-colors duration-200 relative group">
+        Contact
+        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-sage group-hover:w-full transition-all duration-300 rounded-full"></span>
+      </a>
+    </nav>
+
+    <!-- CTA + Hamburger -->
+    <div class="flex items-center gap-4">
+      <a href="#cta" class="hidden lg:inline-flex items-center gap-2 bg-moss hover:bg-forest text-cream text-sm font-heading font-600 px-6 py-2.5 rounded-full transition-all duration-300 shadow-md hover:shadow-lg hover:-translate-y-0.5">
+        Free Quote
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+        </svg>
+      </a>
+
+      <!-- Hamburger button for mobile -->
+      <button id="hamburger-btn" aria-label="Open menu" class="lg:hidden flex flex-col justify-center gap-1.5 w-9 h-9 p-1">
+        <span id="ham-line1" class="hamburger-line block w-full h-0.5 bg-cream rounded-full origin-center"></span>
+        <span id="ham-line2" class="hamburger-line block w-full h-0.5 bg-cream rounded-full origin-center"></span>
+        <span id="ham-line3" class="hamburger-line block w-3/4 h-0.5 bg-cream rounded-full origin-center self-end"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" role="navigation" aria-label="Mobile navigation">
+    <div class="bg-forest/97 backdrop-blur-xl px-6 pb-6 pt-2 flex flex-col gap-2">
+      <a href="#hero"          class="py-3 border-b border-sage/20 font-body text-cream/85 hover:text-sage transition-colors text-sm">Home</a>
+      <a href="#services"      class="py-3 border-b border-sage/20 font-body text-cream/85 hover:text-sage transition-colors text-sm">Services</a>
+      <a href="#why-choose-us" class="py-3 border-b border-sage/20 font-body text-cream/85 hover:text-sage transition-colors text-sm">About</a>
+      <a href="#gallery"       class="py-3 border-b border-sage/20 font-body text-cream/85 hover:text-sage transition-colors text-sm">Gallery</a>
+      <a href="#coverage-area" class="py-3 border-b border-sage/20 font-body text-cream/85 hover:text-sage transition-colors text-sm">Coverage</a>
+      <a href="#footer"        class="py-3 border-b border-sage/20 font-body text-cream/85 hover:text-sage transition-colors text-sm">Contact</a>
+      <a href="#cta" class="mt-3 text-center bg-moss text-cream font-heading font-600 py-3 rounded-xl text-sm hover:bg-forest transition-colors">Get a Free Quote →</a>
+    </div>
+  </div>
+</header>

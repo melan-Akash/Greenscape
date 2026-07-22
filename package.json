@@ -1,0 +1,13 @@
+{
+  "name": "greenscape-lk",
+  "version": "1.0.0",
+  "description": "GreenScape LK - Premium Landscaping & Gardening Studio Sri Lanka",
+  "main": "index.html",
+  "scripts": {
+    "start": "serve ."
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "serve": "^14.2.1"
+  }
+}

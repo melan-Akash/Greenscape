@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="GreenScape LK — Premium Gardening & Landscaping Services across Sri Lanka. Landscape design, garden maintenance, irrigation, tropical planting, and more in Colombo, Kandy, Galle, and Nuwara Eliya." />
+  <meta name="keywords" content="landscaping Sri Lanka, garden design Colombo, tropical garden Kandy, lawn care Galle, landscape company Sri Lanka" />
+  <meta name="author" content="GreenScape LK" />
+  <title>GreenScape LK — Premium Landscaping & Garden Design in Sri Lanka</title>
+
+  <!-- Google Fonts: Poppins + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- AOS — Animate On Scroll -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+
+  <!-- GSAP + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
+  <!-- Tailwind Custom Config — ECO Palette + Font Families -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest:     '#1F3D2B',   // deep forest green — headers / nav bg
+            moss:       '#4A6741',   // primary green — buttons, accents
+            sage:       '#8FAF7C',   // secondary green — hover states, badges
+            leaf:       '#A8C69F',   // light accent green
+            cream:      '#F5F1E4',   // section backgrounds, light mode base
+            soil:       '#6F4E37',   // earthy brown — text accents, footer
+            terracotta: '#C1666B',   // warm CTA accent (used sparingly)
+            gold:       '#D4A24C',   // premium accent — highlights, icons
+          },
+          fontFamily: {
+            heading: ['Poppins', 'sans-serif'],
+            body:    ['Inter',   'sans-serif'],
+          },
+          backgroundImage: {
+            'gradient-hero': 'linear-gradient(135deg, #1F3D2B 0%, #4A6741 50%, #8FAF7C 100%)',
+          },
+          boxShadow: {
+            'card-eco': '0 8px 32px rgba(31, 61, 43, 0.15)',
+            'card-hover': '0 20px 60px rgba(31, 61, 43, 0.25)',
+          },
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom keyframe animations that Tailwind cannot express natively -->
+  <style>
+    /* ─── Floating leaf / particle drift ─── */
+    @keyframes floatLeaf {
+      0%   { transform: translate3d(0, 0, 0)       rotate(0deg);   opacity: 0.18; }
+      25%  { transform: translate3d(15px, -25px, 0) rotate(20deg);  opacity: 0.22; }
+      50%  { transform: translate3d(-10px, -50px, 0) rotate(-10deg); opacity: 0.18; }
+      75%  { transform: translate3d(20px, -75px, 0) rotate(30deg);  opacity: 0.14; }
+      100% { transform: translate3d(0, -110px, 0)  rotate(0deg);   opacity: 0; }
+    }
+
+    @keyframes floatLeafSlow {
+      0%   { transform: translate3d(0, 0, 0)        rotate(0deg);   opacity: 0.12; }
+      33%  { transform: translate3d(-20px, -35px, 0) rotate(-25deg); opacity: 0.16; }
+      66%  { transform: translate3d(12px, -70px, 0) rotate(15deg);  opacity: 0.12; }
+      100% { transform: translate3d(0, -120px, 0)   rotate(0deg);   opacity: 0; }
+    }
+
+    /* ─── Subtle entrance float for hero SVG shapes ─── */
+    @keyframes svgFloat {
+      0%, 100% { transform: translateY(0px)   rotate(0deg);  }
+      50%       { transform: translateY(-18px) rotate(8deg);  }
+    }
+
+    @keyframes svgFloatReverse {
+      0%, 100% { transform: translateY(0px)  rotate(0deg);   }
+      50%       { transform: translateY(14px) rotate(-6deg);  }
+    }
+
+    /* ─── Pulse ring for map pins ─── */
+    @keyframes pulseRing {
+      0%   { transform: scale(1);   opacity: 0.8; }
+      70%  { transform: scale(2.4); opacity: 0;   }
+      100% { transform: scale(2.4); opacity: 0;   }
+    }
+
+    /* ─── CTA background shimmer ─── */
+    @keyframes shimmer {
+      0%   { background-position: -200% center; }
+      100% { background-position:  200% center; }
+    }
+
+    /* ─── Gradient pan on hero overlay ─── */
+    @keyframes gradientPan {
+      0%   { background-position: 0%   50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0%   50%; }
+    }
+
+    /* ─── Utility classes used across components ─── */
+    .float-leaf        { animation: floatLeaf     8s ease-in-out infinite; }
+    .float-leaf-slow   { animation: floatLeafSlow 12s ease-in-out infinite; }
+    .float-leaf-delay1 { animation-delay: 2s; }
+    .float-leaf-delay2 { animation-delay: 4s; }
+    .float-leaf-delay3 { animation-delay: 6s; }
+
+    .svg-float         { animation: svgFloat        6s ease-in-out infinite; }
+    .svg-float-reverse { animation: svgFloatReverse 7s ease-in-out infinite; }
+
+    .pulse-ring::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      border: 2px solid #4A6741;
+      animation: pulseRing 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+
+    /* ─── 3D card perspective base ─── */
+    .card-3d-wrap {
+      perspective: 900px;
+    }
+    .card-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.1s ease-out, box-shadow 0.3s ease;
+      will-change: transform;
+    }
+
+    /* ─── Hero tilt container ─── */
+    .hero-tilt {
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.08s ease-out;
+    }
+
+    /* ─── Navbar blur transition ─── */
+    #navbar-container.scrolled header {
+      background: rgba(31, 61, 43, 0.97) !important;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+    }
+
+    /* ─── Masonry gallery grid ─── */
+    .masonry-grid {
+      columns: 2;
+      column-gap: 1rem;
+    }
+    @media (min-width: 768px)  { .masonry-grid { columns: 3; } }
+    @media (min-width: 1024px) { .masonry-grid { columns: 4; } }
+
+    .masonry-item {
+      break-inside: avoid;
+      margin-bottom: 1rem;
+    }
+
+    /* ─── Testimonial slider ─── */
+    .testimonial-track {
+      display: flex;
+      transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .testimonial-slide {
+      min-width: 100%;
+    }
+
+    /* ─── CTA shimmer bg ─── */
+    .cta-shimmer {
+      background: linear-gradient(270deg, #1F3D2B, #4A6741, #8FAF7C, #4A6741, #1F3D2B);
+      background-size: 300% 300%;
+      animation: gradientPan 10s ease infinite;
+    }
+
+    /* ─── Counter number pulse ─── */
+    @keyframes countUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0);   }
+    }
+    .counter-num { animation: countUp 0.4s ease forwards; }
+
+    /* ─── Scroll-reveal default state (before AOS kicks in) ─── */
+    [data-aos] { backface-visibility: hidden; }
+
+    /* ─── Smooth scrollbar ─── */
+    html { scroll-behavior: smooth; }
+
+    /* ─── Gallery item hover ─── */
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+    .gallery-item:hover img              { transform: scale(1.07); }
+    .gallery-item img                    { transition: transform 0.5s ease; }
+    .gallery-overlay                     { transition: opacity 0.35s ease; opacity: 0; }
+
+    /* ─── Hamburger lines ─── */
+    .hamburger-line {
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    /* ─── Mobile menu slide ─── */
+    #mobile-menu {
+      transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+                  opacity    0.3s ease;
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+    }
+    #mobile-menu.open {
+      max-height: 400px;
+      opacity: 1;
+    }
+
+    /* ══════════════════════════════════════════════
+       ─── Hero Image Slideshow — Ken Burns Effect ───
+       Each slide's inner div zooms + pans while
+       the slide fades in/out via JS opacity control.
+    ══════════════════════════════════════════════ */
+
+    /* Ken Burns variant A — zoom from center, pan right */
+    @keyframes kenBurnsA {
+      0%   { transform: scale(1.0)  translate(0%, 0%);    }
+      100% { transform: scale(1.18) translate(-3%, -2%);  }
+    }
+    /* Ken Burns variant B — zoom from bottom-left, pan up */
+    @keyframes kenBurnsB {
+      0%   { transform: scale(1.05) translate(2%, 3%);    }
+      100% { transform: scale(1.2)  translate(-1%, -3%);  }
+    }
+    /* Ken Burns variant C — zoom from top-right, pan down-left */
+    @keyframes kenBurnsC {
+      0%   { transform: scale(1.12) translate(-4%, -3%);  }
+      100% { transform: scale(1.0)  translate(2%, 2%);    }
+    }
+    /* Ken Burns variant D — gentle center zoom */
+    @keyframes kenBurnsD {
+      0%   { transform: scale(1.0)  translate(0%,  0%);   }
+      100% { transform: scale(1.15) translate(3%, -2%);   }
+    }
+
+    /* ─── Hero slide base ─── */
+    .hero-slide {
+      transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+      will-change: opacity;
+    }
+    .hero-slide.active {
+      opacity: 1 !important;
+    }
+
+    /* ─── Ken Burns on each slide's inner background div ─── */
+    .hero-slide[data-slide="0"] .hero-slide-inner { animation: kenBurnsA 8s ease-out forwards; }
+    .hero-slide[data-slide="1"] .hero-slide-inner { animation: kenBurnsB 8s ease-out forwards; }
+    .hero-slide[data-slide="2"] .hero-slide-inner { animation: kenBurnsC 8s ease-out forwards; }
+    .hero-slide[data-slide="3"] .hero-slide-inner { animation: kenBurnsD 8s ease-out forwards; }
+    .hero-slide[data-slide="4"] .hero-slide-inner { animation: kenBurnsA 8s ease-out forwards; }
+    .hero-slide[data-slide="5"] .hero-slide-inner { animation: kenBurnsB 8s ease-out forwards; }
+
+    /* Restart Ken Burns animation when slide becomes active */
+    .hero-slide.active .hero-slide-inner {
+      animation-play-state: running;
+    }
+    .hero-slide:not(.active) .hero-slide-inner {
+      animation-play-state: paused;
+    }
+
+    /* ─── Slide progress bar ─── */
+    #hero-progress {
+      transition: width 0.1s linear;
+    }
+
+    /* ─── Hero dot indicators ─── */
+    .hero-dot {
+      cursor: pointer;
+      border: none;
+      padding: 0;
+      transition: width 0.4s ease, background-color 0.4s ease;
+    }
+    .hero-dot.active-dot {
+      width: 1.5rem;         /* 24px wide when active */
+      background-color: rgba(245,241,228,0.9);
+    }
+    .hero-dot:not(.active-dot) {
+      width: 0.5rem;         /* 8px wide when inactive */
+      background-color: rgba(245,241,228,0.3);
+    }
+
+    /* ─── Hero caption fade transition ─── */
+    #hero-caption {
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    #hero-caption.caption-fade {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  </style>
+</head>
+
+<body class="font-body bg-cream text-forest antialiased overflow-x-hidden">
+
+  <!-- ── Component placeholder containers ─────────────────────────── -->
+  <div id="navbar-container"></div>
+  <div id="hero-container"></div>
+  <div id="services-container"></div>
+  <div id="why-choose-us-container"></div>
+  <div id="coverage-area-container"></div>
+  <div id="gallery-container"></div>
+  <div id="testimonials-container"></div>
+  <div id="cta-container"></div>
+  <div id="footer-container"></div>
+
+  <!-- ── AOS init ─────────────────────────────────────────────────── -->
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+  <!-- ── App entry point ──────────────────────────────────────────── -->
+  <script src="js/main.js" type="module"></script>
+</body>
+</html>
